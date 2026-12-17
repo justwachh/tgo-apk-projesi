@@ -23,10 +23,20 @@ jobs:
           pip install --upgrade pip --break-system-packages
           pip install --upgrade buildozer cython==0.29.36 virtualenv --break-system-packages
 
+      - name: Android SDK ve build-tools kur
+        run: |
+          export PATH="$PATH:$HOME/.local/bin"
+          export ANDROID_HOME="$HOME/.buildozer/android/platform/android-sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME"
+          buildozer android debug -- --version || true
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-33" "build-tools;33.0.2" "platform-tools" || true
+
       - name: Android APK derle
         run: |
           export PATH="$PATH:$HOME/.local/bin"
           export ANDROID_HOME="$HOME/.buildozer/android/platform/android-sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
           export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/build-tools/33.0.2"
           buildozer android debug
 
