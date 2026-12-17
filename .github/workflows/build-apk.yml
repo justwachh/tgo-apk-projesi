@@ -44,7 +44,8 @@ jobs:
             "build-tools;33.0.2"
 
           echo "AIDL kontrol ediliyor..."
-          find "$SDK_DIR/build-tools" -maxdepth 3 -name "aidl*" -print
+          test -x "$SDK_DIR/build-tools/33.0.2/aidl"
+          "$SDK_DIR/build-tools/33.0.2/aidl" --version
 
       - name: Android APK derle
         run: |
