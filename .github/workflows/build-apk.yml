@@ -2,7 +2,7 @@ name: Build TGO APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 jobs:
@@ -47,17 +47,27 @@ jobs:
             "platforms;android-33" \
             "build-tools;33.0.2"
 
-          echo "AIDL kontrol ediliyor..."
           test -x "$SDK_DIR/build-tools/33.0.2/aidl"
           ls -l "$SDK_DIR/build-tools/33.0.2/aidl"
 
       - name: Android APK derle
         run: |
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          NDK_DIR="$HOME/.buildozer/android/platform/android-ndk-r25b"
+
           export ANDROID_HOME="$SDK_DIR"
           export ANDROID_SDK_ROOT="$SDK_DIR"
           export ANDROIDSDK="$SDK_DIR"
+
+          export ANDROIDNDK="$NDK_DIR"
+          export ANDROID_NDK="$NDK_DIR"
+          export ANDROID_NDK_HOME="$NDK_DIR"
+          export ANDROID_NDK_ROOT="$NDK_DIR"
+
           export PATH="$HOME/.local/bin:$SDK_DIR/platform-tools:$SDK_DIR/build-tools/33.0.2:$SDK_DIR/cmdline-tools/latest/bin:$PATH"
+
+          echo "Kullanilacak NDK:"
+          echo "$ANDROIDNDK"
 
           buildozer android debug
 
