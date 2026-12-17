@@ -1,0 +1,15 @@
+{
+  "firstName": "Ömer",
+  "lastName": "Ay",
+  "city": "İstanbul",
+  "district": "Zeytinburnu",
+  "neighborhood": "Yeşiltepe Mahallesi",
+  "street": "57/17 Sokak",
+  "building": "13",
+  "floor": "3",
+  "apartment": "8",
+  "type": "Ev",
+  "description": "Köşedeki bina",
+  "latitude": 41.008500,
+  "longitude": 28.902000
+}
