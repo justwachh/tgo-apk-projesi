@@ -16,7 +16,7 @@ jobs:
       - name: Sistem paketlerini kur
         run: |
           sudo apt update
-          sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool libtool-bin automake m4 pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
+          sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool libtool-bin libltdl-dev automake m4 pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
 
       - name: Buildozer ve Cython kur
         run: |
@@ -68,6 +68,12 @@ jobs:
 
           echo "Kullanilacak NDK:"
           echo "$ANDROIDNDK"
+
+          export ACLOCAL_PATH=/usr/share/aclocal
+          export M4PATH=/usr/share/aclocal
+
+          echo "Libtool makrosu kontrol ediliyor:"
+          grep -R "LT_SYS_SYMBOL_USCORE" /usr/share/aclocal || true
 
           buildozer android debug
 
