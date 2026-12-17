@@ -26,6 +26,8 @@ jobs:
       - name: Android APK derle
         run: |
           export PATH="$PATH:$HOME/.local/bin"
+          export ANDROID_HOME="$HOME/.buildozer/android/platform/android-sdk"
+          export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/build-tools/33.0.2"
           buildozer android debug
 
       - name: APK dosyasini artifact olarak yukle
